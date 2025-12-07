@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abyss's Birthday</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/Cake.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root{
+      --bg:#05030a;
+      --bg2:#0a0616;
+      --accent:#c35bff;
+      --accent2:#4fd4ff;
+      --text:#fdfbff;
+      --sub:#c9c3ff;
+      --card:#0e0a20;
+      --border:#2c1f4a;
+    }
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+    body{
+      min-height:100vh;
+      background:radial-gradient(circle at top,#1b1040 0,#05030a 60%);
+      color:var(--text);
+      font-family:"Poppins",system-ui,-apple-system,sans-serif;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:1.5rem;
+      gap:1.5rem;
+      overflow-x:hidden;
+    }
+
+    /* starfield */
+    .starfield{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      overflow:hidden;
+      pointer-events:none;
+    }
+    .starfield::before,
+    .starfield::after{
+      content:"";
+      position:absolute;
+      width:200%;
+      height:200%;
+      top:-50%;
+      left:-50%;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.6) 0, transparent 40%),
+        radial-gradient(1px 1px at 80% 10%, rgba(195,91,255,.7) 0, transparent 40%),
+        radial-gradient(1px 1px at 50% 80%, rgba(79,212,255,.7) 0, transparent 40%),
+        radial-gradient(1px 1px at 20% 70%, rgba(255,255,255,.5) 0, transparent 40%);
+      opacity:.45;
+      animation: starDrift 45s linear infinite;
+    }
+    .starfield::after{
+      opacity:.7;
+      animation-duration:65s;
+      mix-blend-mode:screen;
+    }
+    @keyframes starDrift{
+      0%{transform:translate3d(0,0,0);}
+      100%{transform:translate3d(-25%, -25%,0);}
+    }
+
+    /* glow blobs */
+    .glow-orb{
+      position:fixed;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      filter:blur(60px);
+      opacity:0.5;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .glow-orb.orb-left{
+      background:radial-gradient(circle, rgba(195,91,255,0.9), transparent 60%);
+      top:5%;
+      left:-5%;
+      animation: orbFloat 28s ease-in-out infinite alternate;
+    }
+    .glow-orb.orb-right{
+      background:radial-gradient(circle, rgba(79,212,255,0.9), transparent 60%);
+      bottom:-10%;
+      right:-5%;
+      animation: orbFloat 32s ease-in-out infinite alternate;
+    }
+    @keyframes orbFloat{
+      0%{transform:translate3d(0,0,0);}
+      100%{transform:translate3d(40px,-30px,0);}
+    }
+
+    .page{
+      width:100%;
+      max-width:1050px;
+      margin:auto;
+      position:relative;
+      z-index:1;
+    }
+    header{
+      text-align:center;
+      margin-bottom:1.5rem;
+    }
+    header h1{
+      font-family:"Dancing Script",cursive;
+      font-size:2.8rem;
+      color:var(--accent);
+      text-shadow:0 0 12px rgba(195,91,255,0.9);
+      margin-bottom:0.35rem;
+    }
+    header h2{
+      font-size:1rem;
+      letter-spacing:0.18em;
+      text-transform:uppercase;
+      color:var(--sub);
+    }
+    header p{
+      margin-top:0.6rem;
+      font-size:0.95rem;
+      color:var(--sub);
+    }
+
+    .card{
+      background:radial-gradient(circle at top left,#211042,#0b0617);
+      border-radius:1.3rem;
+      border:1px solid var(--border);
+      box-shadow:0 0 25px rgba(0,0,0,0.75);
+      padding:1.4rem;
+      margin-bottom:1.4rem;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at 10% 0%, rgba(255,255,255,0.06), transparent 55%);
+      opacity:0;
+      pointer-events:none;
+      animation: cardGlow 10s ease-in-out infinite;
+    }
+    @keyframes cardGlow{
+      0%,100%{opacity:0;}
+      40%{opacity:1;}
+    }
+
+    .hero{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1.4rem;
+      align-items:center;
+      justify-content:center;
+    }
+    .hero-text{
+      flex:1 1 230px;
+      min-width:0;
+      position:relative;
+      z-index:1;
+    }
+    .hero-text h3{
+      font-size:1.4rem;
+      margin-bottom:0.5rem;
+    }
+    .hero-text p{
+      font-size:0.95rem;
+      color:var(--sub);
+    }
+    .hero-img-wrap{
+      flex:0 0 260px;
+      max-width:280px;
+      border-radius:1.3rem;
+      overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow:0 0 25px rgba(0,0,0,0.6);
+      transform:translateY(0);
+      animation: floatCake 6s ease-in-out infinite alternate;
+    }
+    @keyframes floatCake{
+      from{transform:translateY(0);}
+      to{transform:translateY(-8px);}
+    }
+    .hero-img-wrap img{
+      width:100%;
+      display:block;
+      object-fit:cover;
+    }
+
+    /* music */
+    .music-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:0.75rem;
+      margin-bottom:0.9rem;
+      flex-wrap:wrap;
+    }
+    .music-title h3{
+      font-size:1.25rem;
+    }
+    .music-hint{
+      font-size:0.8rem;
+      color:var(--sub);
+    }
+    .music-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.7rem;
+    }
+    .music-btn{
+      position:relative;
+      border:none;
+      outline:none;
+      padding:0.55rem 0.9rem;
+      border-radius:999px;
+      font-size:0.85rem;
+      font-weight:500;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+      cursor:pointer;
+      background:linear-gradient(120deg,var(--accent),var(--accent2));
+      color:#06030b;
+      box-shadow:0 0 12px rgba(79,212,255,0.75);
+      transition:transform 0.12s ease,
+                 box-shadow 0.12s ease,
+                 filter 0.12s ease;
+      white-space:nowrap;
+    }
+    .music-btn span{
+      position:relative;
+      z-index:1;
+    }
+    .music-btn::before{
+      content:"";
+      position:absolute;
+      inset:1px;
+      border-radius:inherit;
+      background:radial-gradient(circle at top,var(--accent2),var(--accent));
+      opacity:0.2;
+    }
+    .music-btn:hover{
+      transform:translateY(-2px) scale(1.02);
+      filter:brightness(1.1);
+      box-shadow:0 0 16px rgba(79,212,255,0.9);
+    }
+    .music-btn.active{
+      box-shadow:0 0 18px rgba(195,91,255,1);
+      filter:brightness(1.18);
+    }
+    .now-playing{
+      margin-top:0.8rem;
+      font-size:0.85rem;
+      color:var(--sub);
+    }
+
+    audio{
+      width:100%;
+      margin-top:0.6rem;
+      accent-color:var(--accent2);
+    }
+
+    /* gallery */
+    .gallery-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:0.7rem;
+      margin-bottom:0.8rem;
+      flex-wrap:wrap;
+    }
+    .gallery-title h3{
+      font-size:1.25rem;
+    }
+    .gallery-title small{
+      font-size:0.8rem;
+      color:var(--sub);
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:0.7rem;
+    }
+    .gallery-item{
+      position:relative;
+      border-radius:1rem;
+      overflow:hidden;
+      border:1px solid rgba(112,67,196,0.6);
+      box-shadow:0 0 17px rgba(0,0,0,0.7);
+      background:#05030a;
+      transform:translateY(0);
+      transition:transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gallery-item img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      display:block;
+      transition:transform 0.35s ease, filter 0.35s ease;
+    }
+    .gallery-item span{
+      position:absolute;
+      left:0.5rem;
+      bottom:0.5rem;
+      font-size:0.75rem;
+      padding:0.15rem 0.4rem;
+      border-radius:999px;
+      background:rgba(5,3,15,0.8);
+      border:1px solid rgba(195,91,255,0.6);
+      color:var(--sub);
+      backdrop-filter:blur(6px);
+    }
+    .gallery-item:hover img{
+      transform:scale(1.08);
+      filter:brightness(1.15);
+    }
+    .gallery-item:hover{
+      transform:translateY(-4px);
+      box-shadow:0 0 22px rgba(195,91,255,0.5);
+    }
+
+    footer{
+      text-align:center;
+      font-size:0.8rem;
+      color:var(--sub);
+      margin-top:0.6rem;
+      opacity:0.85;
+    }
+
+    /* falling cats */
+    .cat-confetti{
+      position:fixed;
+      top:-40px;
+      font-size:22px;
+      pointer-events:none;
+      z-index:5;
+      filter:drop-shadow(0 0 6px rgba(0,0,0,0.8));
+      animation:catFall 7s linear forwards;
+    }
+    @keyframes catFall{
+      0%{
+        transform:translate3d(0, -40px, 0) rotate(0deg);
+        opacity:1;
+      }
+      100%{
+        transform:translate3d(0, 110vh, 0) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    @media (max-width:600px){
+      header h1{font-size:2.2rem;}
+      .hero-img-wrap{max-width:240px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield"></div>
+  <div class="glow-orb orb-left"></div>
+  <div class="glow-orb orb-right"></div>
+
+  <div class="page">
+    <header>
+      <h1>Happy Birthday Abyss 🐈‍⬛✨</h1>
+      <h2>NEON MIDNIGHT CELEBRATION</h2>
+      <p>For the tiniest void with the biggest attitude.</p>
+    </header>
+
+    <section class="card hero">
+      <div class="hero-text">
+        <h3>Let them eat cake (and treats) 🎂</h3>
+        <p>
+          Here’s your official birthday cake for Abyss. Chocolate, flowers and
+          a whole lot of drama — just like the birthday cat.
+        </p>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="images/Cake.jpg" alt="Birthday cake for Abyss" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="music-title">
+        <h3>Birthday Playlist 🎧</h3>
+        <span class="music-hint">Tap a song &amp; enjoy the vibe.</span>
+      </div>
+
+      <div class="music-buttons">
+        <button class="music-btn" data-track="perfect"><span>Perfect</span></button>
+        <button class="music-btn" data-track="thousand"><span>A Thousand Years</span></button>
+        <button class="music-btn" data-track="thirty"><span>The 30th</span></button>
+        <button class="music-btn" data-track="shape"><span>Shape of You</span></button>
+        <button class="music-btn" data-track="abyss"><span>Abyss Bday</span></button>
+      </div>
+
+      <p class="now-playing" id="nowPlaying">No song playing yet.</p>
+
+      <audio id="player" controls preload="auto">
+        Your browser does not support audio playback.
+      </audio>
+    </section>
+
+    <section class="card">
+      <div class="gallery-title">
+        <h3>Abyss's Gallery 🖤</h3>
+        <small>All the chaos, cuteness &amp; cosmic cat energy.</small>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/Abyss.jpg" alt="Abyss with foil sunglasses" />
+          <span>Abyss</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/Cake.jpg" alt="Birthday cake" />
+          <span>Cake</span>
+        </div>
+
+        <div class="gallery-item">
+          <img src="images/abyss1.jpg" alt="Abyss with autumn leaf" />
+          <span>Abyss 1</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss2.jpg" alt="Tiny Abyss with bow" />
+          <span>Abyss 2</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss3.jpg" alt="Abyss in the snow" />
+          <span>Abyss 3</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss4.jpg" alt="Close-up blue eyes" />
+          <span>Abyss 4</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss5.jpg" alt="Curled up on lap" />
+          <span>Abyss 5</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss6.jpg" alt="Galaxy eyes Abyss" />
+          <span>Abyss 6</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss7.jpg" alt="Cartoon Abyss face" />
+          <span>Abyss 7</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss8.jpg" alt="Fluffy Abyss with bell collar" />
+          <span>Abyss 8</span>
+        </div>
+
+        <!-- Neon / lightning Abyss set -->
+        <div class="gallery-item">
+          <img src="images/abyss9.jpg" alt="Neon Abyss with glowing glasses" />
+          <span>Neon Abyss 1</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss10.jpg" alt="Close-up neon glasses & lightning" />
+          <span>Neon Abyss 2</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/abyss11.jpg" alt="Baby Abyss with electric ground" />
+          <span>Neon Abyss 3</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with love for Abyss 🐈‍⬛ | Private birthday page
+    </footer>
+  </div>
+
+  <script>
+    const tracks = {
+      perfect: {
+        file: "music/Ed Sheeran - Perfect (Official Music Video)(MP3_160K).mp3",
+        name: "Perfect – Ed Sheeran"
+      },
+      thousand: {
+        file: "music/Christina Perri - A Thousand Years [Official Music Video](MP3_160K).mp3",
+        name: "A Thousand Years – Christina Perri"
+      },
+      thirty: {
+        file: "music/Billie Eilish - The 30th (Lyrics)(MP3_160K).mp3",
+        name: "The 30th – Billie Eilish"
+      },
+      shape: {
+        file: "music/Ed Sheeran - Shape of You (Official Music Video)(MP3_160K).mp3",
+        name: "Shape of You – Ed Sheeran"
+      },
+      abyss: {
+        file: "music/abyss bdday.m4a",
+        name: "Abyss Birthday Audio"
+      }
+    };
+
+    const audio = document.getElementById("player");
+    const nowPlaying = document.getElementById("nowPlaying");
+    const buttons = document.querySelectorAll(".music-btn");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.track;
+        const track = tracks[id];
+        if (!track) return;
+
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (audio.src && audio.src.includes(encodeURI(track.file))) {
+          audio.currentTime = 0;
+          audio.play();
+        } else {
+          audio.src = track.file;
+          audio.play();
+        }
+        nowPlaying.textContent = "Now playing: " + track.name;
+      });
+    });
+
+    function spawnCat() {
+      const span = document.createElement("span");
+      span.className = "cat-confetti";
+      span.textContent = "🐈‍⬛";
+
+      const left = Math.random() * 100;
+      const scale = 0.7 + Math.random() * 0.6;
+
+      span.style.left = left + "vw";
+      span.style.transform = "translate3d(0, -40px, 0) scale(" + scale + ")";
+
+      document.body.appendChild(span);
+
+      span.addEventListener("animationend", () => {
+        span.remove();
+      });
+    }
+
+    setInterval(spawnCat, 1800);
+  </script>
+</body>
+</html>
